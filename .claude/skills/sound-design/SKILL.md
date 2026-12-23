@@ -32,6 +32,11 @@ cf() { pnpm exec cueframe "$@"; }
   song's own last hit ring out (a reverb bloom of it), or cut the excerpt to end on a bar.
 - **Less is more.** Leave about half the cuts without a cue; the downbeat and the next shot's own sound carry them.
   Never the same cue twice in a row. A big impact for about five structural moments only.
+- **Location sound stays real, and carries only itself.** When it comes from somebody's edited video, take their music
+  out first (`scripts/strip_drums.py`), then check with `scripts/foreign_beat.py`. Fix the seconds that are wrong and
+  keep the rest: replacing the whole layer with library recordings was more than the owner wanted.
+- **Slow-motion sound starts with the slow motion that is felt**, usually the bar before the drop. Bending the pitch
+  from the first slowed frame reads as an added synth.
 - **No noise whooshes on transitions** in a music film. Use a tonal cue in the current key, or nothing.
 
 ## 1. Cue sheet
@@ -120,6 +125,10 @@ stem's `gain` in mix.json, or one sound's `put` gain in the score, rather than t
 
 ## 5. Checks (what can't be heard)
 
+- `foreign_beat.py LAYER.wav --music build/music.wav --png …` on every layer that should have no rhythm: a repeating pulse
+  or evenly spaced vertical lines are someone else's drums.
+- After a sound-only change, compare stems with the approved version: untouched ones are identical sample for sample,
+  and the overall gain has not moved.
 - `synth` fails on a NaN or silent stem. Read its RMS per section: does the loud section match the plan? Is any
   stem silent where the cue sheet says it sounds?
 - Look at `build/stems/spectrum.png` and the per-stem spectra with the Read tool: effects should show as short

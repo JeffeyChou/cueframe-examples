@@ -93,6 +93,8 @@ Plan on the map:
   odd bars.
 - A title or word animation lands on the sung word's onset (`f.words()` / `said()` in scenes, `saidIn()` in
   `timing.ts`), not on the nearest beat. Voices sit slightly off the grid, and viewers read text with the voice.
+- Impacts break on the hit: the frame where something shatters, lands or flips is the drum frame, and its wind-up
+  starts earlier. When a cut sits on that hit too, both share the frame.
 - Cut only on strong hits (`f.hit({ kind, min })`); cutting on every hit is noise. Leave room: long shots between
   a few strong cuts read as edited, constant cutting reads as a slideshow.
 - In timeline code, derive times from the files (`ctx.data.hits`, `hits.json` downbeats, `lyrics.json` words)

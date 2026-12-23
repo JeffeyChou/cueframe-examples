@@ -35,3 +35,18 @@ section of `cueframe/docs/guide/timing-and-audio.md`, and the field note `cuefra
     Fix: peak-normalise each clip (the `S` helper in SKILL.md step 3) before setting gains.
 11. **Clip MP3s don't go in git** (the repo rule for audio; `.gitignore` covers it). Commit only
     `data/sfx/sfx.json`, and run `sfx get` with no ids in `make.sh` to fetch the clips again.
+12. **The whole film got 1.3 dB louder after one effect was replaced.** The mix was normalised to its highest peak, and
+    the old layer held that peak. Fix: set the gain once, keep it fixed, and assert that the peak stays below 0 dBFS.
+13. **A new mix is not in the delivered file.** The mastering step ran only on export. Fix: one script that masters and
+    then muxes, run after every mix and every export.
+14. **Short bursts in the exported AAC** that are not in the WAV (error up to 0.46 of full scale). Cause:
+    ffmpeg's own AAC encoder on dense music. CueFrame uses Apple's encoder on macOS since 2026-12-23; elsewhere export
+    with `codec: 'opus'`. In your own ffmpeg calls use `-c:a aac_at`, and compare the decoded film with the WAV.
+
+## Location sound from other people's videos
+
+15. **A drum the song doesn't have.** The engine sound was the `no_vocals` stem of a fan edit, which keeps the
+    uploader's drums, bass and pads. Fix: split into four stems, keep `other`, level what still moves with their kicks
+    (`strip_drums.py`). Sustained synths stay behind; say so.
+16. **The beat check passed but the owner heard a drum.** The window was 3 s long, too short for the measure. Fix: read
+    the spectrogram as well.

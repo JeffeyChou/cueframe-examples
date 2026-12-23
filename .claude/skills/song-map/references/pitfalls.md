@@ -37,3 +37,9 @@ and the footage examples (locomotion, survey-of-rain). Add new entries at the en
 10. **The sync check lists hits nobody meant to cut on.** By default it counts every hit, hats included. Fix: run
     it as the footage examples do (`--min 0.5 --kinds kick,snare`), and judge only the cuts that are meant to land
     on a hit.
+11. **An impact graphic feels late although it starts on the beat.** Its wind-up started on the drum and the break came
+    after it. Fix: the frame where the thing breaks is the drum frame; start the wind-up earlier. With several objects,
+    break one per beat.
+12. **A cut into the next shot is a beat late.** The passage before it ran to a round number of beats. Fix: move the
+    landing onto the hit the ear expects, by bending the last beats of a rendered passage or by giving the footage a few
+    percent of slow or fast motion. Keep the speed one continuous curve.
