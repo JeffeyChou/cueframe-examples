@@ -122,6 +122,10 @@ CueFrame gets to the original and at what cost (CueFrame `docs/benchmark/` and e
 
 ## Setup
 
+The examples use pinned submodules. A recursive clone needs access to each dependency,
+including CueFrame and brushFrame. A separate checkout beside this repository does not
+change which version the examples run.
+
 ```
 git clone --recurse-submodules https://github.com/JeffeyChou/cueframe-examples.git
 cd cueframe-examples
@@ -135,6 +139,8 @@ pnpm exec cueframe dev examples/manim-kepler
 pnpm exec cueframe stills examples/r-ascii --times 3,9
 pnpm exec cueframe export examples/doodle-paged-attention
 pnpm check                      # check types and a still for every example
+pnpm check manim-kepler         # limit the check to one example
+pnpm check --help               # show options without rendering
 ```
 
 Each example's README has its own commands; `make.sh` scripts run from the repository root.

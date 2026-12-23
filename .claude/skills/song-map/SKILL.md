@@ -1,13 +1,6 @@
 ---
 name: song-map
-description: >-
-  Analyse a song before any picture is made for a CueFrame film: cut the excerpt on bar lines, get a tempo that
-  isn't doubled or halved, separate the vocal, align the lyrics word by word, find the sections, and produce the
-  bar-by-bar song map (time, section, drum hits, sung words) that storyboards, cue sheets and scene timings are
-  planned on; then check the exported film against it. Use it whenever a CueFrame project has music: music videos
-  (MV / 音乐视频 / 歌词视频 / lyric video), rhythm cuts (卡点 / 踩点 / cut to the beat), karaoke captions, scenes timed
-  to lyrics or drops, a song excerpt for a promo, or when someone asks for the BPM, beats, downbeats, sections or
-  lyric timing of a track, even if they only say "make a video for this song".
+description: Map bars, beats, sections and lyrics for picture edits timed to a song.
 ---
 
 # Song map

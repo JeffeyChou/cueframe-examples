@@ -1,15 +1,6 @@
 ---
 name: sourcing
-description: >-
-  Find real material for a CueFrame film in public archives and keep its paper trail: archival footage, photographs,
-  paintings, newspapers, recordings, satellite and map data, from Wikimedia Commons, archive.org, the Library of
-  Congress, NASA, the Met, NASA GIBS/Worldview, Landsat and Sentinel via the Planetary Computer, USGS lidar. Decides
-  whether a file may be used (public domain, CC0, CC BY, what not to touch), fetches only the seconds the film needs
-  without committing media, records title, author, date, licence, source page and the seconds used in
-  data/sources.json, and checks it with `cueframe-py credits`. Use it whenever a film needs 素材 / 找素材 / 档案影像 /
-  老照片 / 历史影像 / archival or stock footage / public-domain images / 卫星图 / satellite imagery / 证据片 /
-  evidence or documentary material / 版权 / 许可 / licence / 出处 / provenance / credits / 片尾署名, or before
-  delivering any film that contains a file somebody else made.
+description: Find and credit licensed footage, images, recordings or data.
 ---
 
 # Sourcing

@@ -1,13 +1,6 @@
 ---
 name: sound-design
-description: >-
-  Design and mix the sound of a CueFrame film once its picture is timed: a cue sheet from the picture's events,
-  recorded sound effects from Freesound (CC0 first, chosen by downloads and votes because the agent can't listen),
-  tuned synth cues only where a sound must be in the song's key, a music bed when there is no song, ducking and
-  loudness to the delivery target, licence credits, and checks for what can't be heard. Use it whenever a CueFrame
-  project needs 音效 / 配音效 / 拟音 / foley / SFX / sound effects / 配乐 / background music / 混音 / mix / loudness / LUFS,
-  when the user says a film "needs sound", "sounds synthetic", or asks to find a sound on Freesound, or before
-  delivering any film whose audio hasn't been designed yet.
+description: Choose, time and mix sound effects, dialogue and music for an edit.
 ---
 
 # Sound design

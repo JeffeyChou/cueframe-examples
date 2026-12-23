@@ -7,10 +7,15 @@
 import { spawnSync } from 'node:child_process'
 import { existsSync, mkdtempSync, readdirSync, readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
+import { fileURLToPath } from 'node:url'
 import { dirname, join, relative, resolve } from 'node:path'
 
-const root = new URL('..', import.meta.url).pathname
+const root = fileURLToPath(new URL('..', import.meta.url))
 const argv = process.argv.slice(2)
+if (argv.includes('--help') || argv.includes('-h')) {
+  console.log('Usage: pnpm check [--strict] [example ...]\nChecks types and renders one still. --strict requires generated assets.')
+  process.exit(0)
+}
 const strict = argv.includes('--strict')
 const only = argv.filter((a) => a !== '--strict')
 const projects = []

@@ -1,7 +1,7 @@
 # CueFrame examples — agent contract
 
 This repository holds finished CueFrame projects. CueFrame itself is the `cueframe/` submodule;
-read `cueframe/AGENTS.md` first, it is the contract for every project here.
+its frame determinism contract applies to each scene. See `cueframe/AGENTS.md` when editing render code.
 
 ## Adding an example
 
@@ -22,29 +22,6 @@ read `cueframe/AGENTS.md` first, it is the contract for every project here.
    gallery. Pick a stretch without footage under a restricted licence.
 6. `pnpm check <name>` passes, and you looked at the stills yourself.
 
-## Changing CueFrame or texmorph
+## Framework changes
 
-When the framework is in the way, change it, as `cueframe/AGENTS.md` ("Changing CueFrame")
-describes: in `cueframe/`, branch `feedback/<example>`, fix with a test, add a field note to
-`cueframe/docs/feedback/` (ignored by git, it stays local), push and open a pull request there. Until it is merged, the submodule
-here may point at that branch's commit; after the merge, point it at CueFrame's main. Never edit
-files under `cueframe/` or `texmorph/` without such a branch.
-
-## Bumping a submodule (cueframe, texmorph or brushFrame)
-
-1. The commit must be pushed to that repository first (a pull request branch until it merges, then
-   its main); a gitlink to an unpushed commit breaks every clone.
-2. `git -C cueframe fetch && git -C cueframe checkout <commit>` (the same for `texmorph` and `brushFrame`).
-3. `pnpm -C cueframe install` (or `pnpm -C texmorph install`, `pnpm -C brushFrame install`) when its lockfile changed, then
-   `pnpm check --strict` with every example built.
-4. Commit the gitlink with the submodule's short SHA and what it brings in the message; after the
-   pull request merges, bump again to the merge commit on main.
-
-A regression in an example is a CueFrame bug to report (field note) or fix, not something to patch
-around here.
-
-## Prohibited
-
-- Editing another example's content when working on yours.
-- Editing generated output (`out/`, `build/`) by hand instead of regenerating it.
-- Hiding or skipping a failing check.
+Fix framework defects in the owning repository with a focused regression. Local edits, builds and previews can proceed directly. Update a submodule pointer only to a commit available to other clones. Reinstall that submodule when its lockfile changes and run the affected examples. For a release-wide bump, build the declared assets and run `pnpm check --strict`.

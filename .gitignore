@@ -23,3 +23,6 @@ __pycache__/
 *.webm
 *.mkv
 *.avi
+
+# Local reference studies stay with their source media.
+/refs/
